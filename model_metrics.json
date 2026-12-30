@@ -1,0 +1,76 @@
+{
+    "model": "Logistic Regression",
+    "vectorizer": "Binary word unigrams/bigrams + binary character n-grams (2-4); presence/absence; up to 30,000 features per component",
+    "feature_representation": "Binary word unigrams/bigrams + binary character n-grams (2-4)",
+    "dataset": "Research-derived keyword dataset (strict keyword-only training)",
+    "dataset_source": "Combined research/source keyword datasets. The deployment model is trained only on the labelled keyword strings; no external Twitter evaluation sentence and no synthetic carrier sentence is used for training.",
+    "raw_rows": 1736,
+    "research_keyword_rows": 1736,
+    "keyword_repeat_weight": 2,
+    "keyword_weighting_rows": 1736,
+    "deployment_training_rows": 3472,
+    "binary_label_counts_after_cleaning": {
+        "Non-Cyberbullying": 1074,
+        "Cyberbullying": 662
+    },
+    "label_mapping": {
+        "0": "Non-Cyberbullying",
+        "1": "Cyberbullying"
+    },
+    "training_strategy": "Strict keyword-only training. Each research-derived keyword keeps its original binary label and is repeated uniformly twice as a sample-weight equivalent. No long evaluation sentence or synthetic carrier sentence is used for model fitting.",
+    "class_weight": "None (natural research-dataset class distribution)",
+    "evaluation_method": "Keyword-in-sentence consistency test. The final deployment model is trained only on all research-derived keyword strings. Evaluation then embeds each known keyword in three DIFFERENT carrier templates and applies the unchanged 0.50 probability threshold.",
+    "evaluation_caution": "This is a consistency/robustness test for the lecturer-required keyword-to-sentence workflow, not an independent real-world generalisation benchmark, because the embedded keyword itself was present during deployment training.",
+    "sentence_consistency_rows": 5208,
+    "sentence_consistency_accuracy": 0.895,
+    "sentence_consistency_balanced_accuracy": 0.8634,
+    "sentence_consistency_precision": 0.9918,
+    "sentence_consistency_recall": 0.7306,
+    "sentence_consistency_f1_score": 0.8414,
+    "sentence_consistency_macro_f1_score": 0.8814,
+    "sentence_consistency_confusion_matrix": [
+        [
+            3210,
+            12
+        ],
+        [
+            535,
+            1451
+        ]
+    ],
+    "keyword_holdout_diagnostic_method": "Stratified 80/20 holdout of isolated keywords. The benchmark model is fitted ONLY on the 1,388 training keywords and evaluated on the 348 completely held-out keywords; no exact keyword overlap is permitted. This diagnostic tests unseen-keyword generalisation and is retained separately from the known-keyword sentence consistency test.",
+    "keyword_holdout_training_rows": 1388,
+    "keyword_holdout_rows": 348,
+    "keyword_holdout_accuracy": 0.8736,
+    "keyword_holdout_balanced_accuracy": 0.8575,
+    "keyword_holdout_precision": 0.8678,
+    "keyword_holdout_recall": 0.7895,
+    "keyword_holdout_f1_score": 0.8268,
+    "keyword_holdout_macro_f1_score": 0.8636,
+    "keyword_holdout_confusion_matrix": [
+        [
+            199,
+            16
+        ],
+        [
+            28,
+            105
+        ]
+    ],
+    "decision_threshold": 0.5,
+    "classification_rule": "Probability >= 0.50 is Cyberbullying; probability < 0.50 is Non-Cyberbullying.",
+    "classification_rule_source": "Ho et al. (2020), Detecting Cyberbullying 'Hotspots' on Twitter",
+    "severity_rule": {
+        "High": "Sexual or appearance-related Cyberbullying",
+        "Medium": "Political or racial Cyberbullying",
+        "Low": "Intelligence-related Cyberbullying",
+        "Non-Cyberbullying": "Probability below 0.50",
+        "Unmapped Category": "Probability at least 0.50 but no source category match"
+    },
+    "severity_rule_source": "Talpur and O'Sullivan (2020), Cyberbullying Severity Detection",
+    "category_lexicon_source": "Rezvan et al. (2018), A Quality Type-aware Annotated Corpus and Lexicon for Harassment Research",
+    "keyword_database": "data\\social_media_cyberbullying\\model_keyword_database.csv",
+    "random_state": 42,
+    "scikit_learn_version": "1.8.0",
+    "limitation": "The source labels remain keyword-level research evidence. The source labels remain lexical keyword evidence rather than genuine conversational ground truth. The model does not by itself establish repetition, intent, power imbalance, or actual harm. Context-dependent uses, quotations, identity terms, and mixed messages can still be misclassified."
+}

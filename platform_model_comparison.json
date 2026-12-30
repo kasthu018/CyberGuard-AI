@@ -1,0 +1,48 @@
+{
+    "Keyword-in-Sentence Consistency Test": {
+        "training_rows": 3472,
+        "test_rows": 5208,
+        "metrics": {
+            "accuracy": 0.8949692780337941,
+            "balanced_accuracy": 0.8634449526574288,
+            "precision": 0.9917976760082023,
+            "recall": 0.7306143001007049,
+            "f1_score": 0.8414033053058858,
+            "macro_f1_score": 0.8814451577483928,
+            "confusion_matrix": [
+                [
+                    3210,
+                    12
+                ],
+                [
+                    535,
+                    1451
+                ]
+            ]
+        },
+        "caution": "Known-keyword consistency test; not an independent real-world generalisation benchmark."
+    },
+    "Unseen Keyword Holdout Diagnostic": {
+        "training_rows": 2776,
+        "source_keyword_training_rows": 1388,
+        "holdout_rows": 348,
+        "metrics": {
+            "accuracy": 0.8735632183908046,
+            "balanced_accuracy": 0.8575275397796818,
+            "precision": 0.8677685950413223,
+            "recall": 0.7894736842105263,
+            "f1_score": 0.8267716535433071,
+            "macro_f1_score": 0.8636120711155449,
+            "confusion_matrix": [
+                [
+                    199,
+                    16
+                ],
+                [
+                    28,
+                    105
+                ]
+            ]
+        }
+    }
+}
