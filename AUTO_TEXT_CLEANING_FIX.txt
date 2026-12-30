@@ -1,0 +1,9 @@
+CyberGuard automatic social-media text cleaning fix
+
+- Repairs common mojibake such as â€¦ -> … and â€™ -> ’ internally.
+- Decodes HTML entities such as &amp; -> & internally.
+- Runs this repair BEFORE English-language validation.
+- Uses the repaired representation for analysis/keyword detection.
+- Does NOT change Logistic Regression, the 0.50 threshold, training labels,
+  or the Low/Medium/High category mapping.
+- The original pasted message remains available for display/history.

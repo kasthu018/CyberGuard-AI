@@ -1,0 +1,39 @@
+CyberGuard AI - Email Verification Setup (Windows)
+==================================================
+
+The app sends real six-digit codes through SMTP. Never put your normal Gmail
+password in the application.
+
+1. Open Command Prompt in the cyberbullying_dashboard folder.
+2. Create the private settings file:
+
+   copy .streamlit\secrets.toml.example .streamlit\secrets.toml
+
+3. In the Google account used as the sender, enable two-step verification.
+4. Create a Google App Password for CyberGuard AI.
+5. Open .streamlit\secrets.toml and replace the example values:
+
+   [email]
+   smtp_host = "smtp.gmail.com"
+   smtp_port = 587
+   smtp_username = "your-sender@gmail.com"
+   smtp_password = "your-16-character-app-password"
+   sender_email = "your-sender@gmail.com"
+
+6. Save the file and restart Streamlit:
+
+   streamlit run app.py
+
+Test checklist
+--------------
+- Register a new test account using an inbox you can access.
+- Confirm that the six-digit verification email arrives.
+- Verify the account, then sign in.
+- Select Forgot password?, request a reset code, and reset the password.
+- Confirm that the old password fails and the new password succeeds.
+
+Security notes
+--------------
+- .streamlit/secrets.toml is excluded by .gitignore.
+- Do not upload, email, screenshot, or commit the secrets.toml file.
+- Verification and reset codes expire after 10 minutes.

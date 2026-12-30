@@ -1,0 +1,10 @@
+Final English social-media validation fix
+
+- Ignores @usernames, URLs, hashtags and HTML entities for language eligibility.
+- Keeps the original 60% English-recognition threshold (100% for <=2 tokens).
+- Adds a conservative Romanized-Hindi/Hinglish detector: several distinct markers
+  and a meaningful marker proportion are required before rejection.
+- One isolated Hindi/borrowed word does not automatically reject a message.
+- Trained cyberbullying keywords do not bypass the English-only requirement.
+- TF-IDF, Logistic Regression, training data, 0.50 threshold, category mapping,
+  severity/risk mapping and UI classification logic are unchanged.

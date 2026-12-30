@@ -1,0 +1,59 @@
+SOURCE-BACKED CLASSIFICATION AND SEVERITY RULES
+===============================================
+
+Rule 1 - Binary classification
+------------------------------
+IF Logistic Regression cyberbullying probability < 0.50:
+    Classification = Non-Cyberbullying
+    Severity = Non-Cyberbullying
+
+IF Logistic Regression cyberbullying probability >= 0.50:
+    Classification = Cyberbullying
+    Continue to Rule 2.
+
+Source:
+Ho et al. (2020), Detecting Cyberbullying "Hotspots" on Twitter:
+A Predictive Analytics Approach.
+https://doi.org/10.1016/j.fsidi.2020.300906
+
+Rule 2 - Severity for Cyberbullying results
+-------------------------------------------
+Sexual or Appearance-related category = High
+Political or Racial category = Medium
+Intelligence-related category = Low
+
+If more than one category is found, the implementation displays the highest
+of these source-defined levels: High before Medium before Low.
+
+If no sexual, appearance, political, racial or intelligence category is
+matched, the result is Unmapped Category. No new severity rule is invented.
+
+Source:
+Talpur and O'Sullivan (2020), Cyberbullying Severity Detection:
+A Machine Learning Approach.
+https://doi.org/10.1371/journal.pone.0240924
+
+Rule 3 - Category matching
+--------------------------
+The application uses whole-term matching against the public category-labelled
+harassment lexicon supplied by Rezvan et al. The CSV categories are Sexual,
+Racial, Appearance, Intelligence, Politics and Generic. Politics is normalised
+to Political. Generic has no Talpur severity mapping.
+
+Source data:
+data/social_media_cyberbullying/harassment_lexicon_rezvan.csv
+https://github.com/Mrezvan94/Harassment-Corpus
+
+Rule 4 - Training labels
+------------------------
+TRAC-1 source label NAG -> 0 / Non-Cyberbullying
+TRAC-1 source labels CAG and OAG -> 1 / Cyberbullying-content proxy
+
+Source data:
+data/social_media_cyberbullying/agr_en_train.csv
+https://github.com/kmi-linguistics/trac-1
+
+Warning:
+TRAC-1 labels aggression. The class-1 mapping is a project proxy and does not
+prove the repeated behaviour, intent or power imbalance sometimes required by
+formal cyberbullying definitions.
